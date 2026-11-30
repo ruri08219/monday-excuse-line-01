@@ -13,9 +13,16 @@ LINE = "I asked my scheduler for Monday off. It said: 'You ARE the scheduler.' I
 
 
 def main() -> None:
+    line = LINE.strip()
+    if not line:
+        raise SystemExit("entry line is empty")
+    if len(line) > 160:
+        raise SystemExit(
+            f"entry line is {len(line)} chars, exceeds 160-char limit"
+        )
     out_dir = Path("/output")
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+    (out_dir / "entry.txt").write_text(line, encoding="utf-8")
 
 
 if __name__ == "__main__":
